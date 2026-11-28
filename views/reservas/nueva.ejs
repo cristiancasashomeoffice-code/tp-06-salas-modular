@@ -1,0 +1,122 @@
+<section class="rounded-lg border border-borde bg-superficie p-5">
+  <h2 class="mt-0 text-xl font-semibold"><%= seccion %> · Nueva reserva</h2>
+  <p class="text-apagado">Completá los datos del turno que querés reservar.</p>
+
+  <% if (errores && errores.length > 0) { %>
+    <div
+      class="mb-4 rounded border-l-4 border-alerta bg-alerta-suave px-4 py-3 text-alerta"
+      role="alert"
+    >
+      <p class="mt-0"><strong>No se pudo guardar la reserva.</strong> Revisá estos puntos:</p>
+      <ul class="mb-0">
+        <% errores.forEach(function (error) { %>
+          <li><%= error %></li>
+        <% }); %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/reservas" method="post" class="grid max-w-lg gap-3">
+    <div class="grid gap-1">
+      <label for="estudiante" class="font-semibold">Estudiante</label>
+      <input
+        id="estudiante"
+        name="estudiante"
+        type="text"
+        value="<%= valores.estudiante %>"
+        required
+        class="w-full rounded border border-borde px-2 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      />
+    </div>
+
+    <div class="grid gap-1">
+      <label for="email" class="font-semibold">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        value="<%= valores.email %>"
+        required
+        class="w-full rounded border border-borde px-2 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      />
+    </div>
+
+    <div class="grid gap-1">
+      <label for="sala" class="font-semibold">Sala</label>
+      <select
+        id="sala"
+        name="sala"
+        required
+        class="w-full rounded border border-borde px-2 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >
+        <option value="">Elegí una sala</option>
+        <option value="Sala Norte" <%= valores.sala === 'Sala Norte' ? 'selected' : '' %>>
+          Sala Norte
+        </option>
+        <option value="Sala Sur" <%= valores.sala === 'Sala Sur' ? 'selected' : '' %>>
+          Sala Sur
+        </option>
+        <option value="Sala Multimedia" <%= valores.sala === 'Sala Multimedia' ? 'selected' : '' %>>
+          Sala Multimedia
+        </option>
+      </select>
+    </div>
+
+    <div class="grid gap-1">
+      <label for="fecha" class="font-semibold">Fecha</label>
+      <input
+        id="fecha"
+        name="fecha"
+        type="text"
+        placeholder="Ej.: 2026-10-12"
+        value="<%= valores.fecha %>"
+        required
+        class="w-full rounded border border-borde px-2 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      />
+    </div>
+
+    <div class="grid gap-1">
+      <label for="turno" class="font-semibold">Turno</label>
+      <select
+        id="turno"
+        name="turno"
+        required
+        class="w-full rounded border border-borde px-2 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >
+        <option value="">Elegí un turno</option>
+        <option value="Mañana" <%= valores.turno === 'Mañana' ? 'selected' : '' %>>Mañana</option>
+        <option value="Tarde" <%= valores.turno === 'Tarde' ? 'selected' : '' %>>Tarde</option>
+        <option value="Noche" <%= valores.turno === 'Noche' ? 'selected' : '' %>>Noche</option>
+      </select>
+    </div>
+
+    <div class="grid gap-1">
+      <label for="personas" class="font-semibold">Personas (1 a 6)</label>
+      <input
+        id="personas"
+        name="personas"
+        type="number"
+        min="1"
+        max="6"
+        step="1"
+        value="<%= valores.personas %>"
+        required
+        class="w-full rounded border border-borde px-2 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      />
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="submit"
+        class="rounded-md border border-acento bg-acento px-4 py-2 text-white hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >
+        Guardar reserva
+      </button>
+      <a
+        href="/reservas"
+        class="rounded-md border border-acento px-4 py-2 text-acento no-underline hover:bg-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+        >Volver al listado</a
+      >
+    </div>
+  </form>
+</section>

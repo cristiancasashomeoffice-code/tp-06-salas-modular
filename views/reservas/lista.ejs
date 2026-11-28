@@ -1,0 +1,67 @@
+<section>
+  <h2 class="mt-0 text-xl font-semibold"><%= seccion %></h2>
+  <p class="text-apagado">Reservas registradas en esta sesión del servidor.</p>
+
+  <% if (reservas.length === 0) { %>
+    <div
+      class="rounded-lg border border-borde bg-superficie p-5"
+      role="status"
+    >
+      <p class="mt-0">No hay reservas todavía.</p>
+      <a
+        href="/reservas/nueva"
+        class="text-acento focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+        >Crear la primera reserva</a
+      >
+    </div>
+  <% } else { %>
+    <p class="font-semibold">Total: <%= reservas.length %> reserva(s).</p>
+    <div class="w-full overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead class="bg-suave">
+          <tr>
+            <th scope="col" class="border border-borde px-3 py-2 text-left">ID</th>
+            <th scope="col" class="border border-borde px-3 py-2 text-left">Estudiante</th>
+            <th scope="col" class="border border-borde px-3 py-2 text-left">Sala</th>
+            <th scope="col" class="border border-borde px-3 py-2 text-left">Fecha</th>
+            <th scope="col" class="border border-borde px-3 py-2 text-left">Turno</th>
+            <th scope="col" class="border border-borde px-3 py-2 text-left">Personas</th>
+            <th scope="col" class="border border-borde px-3 py-2 text-left">Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% reservas.forEach(function (reserva) { %>
+            <tr>
+              <td class="border border-borde px-3 py-2">#<%= reserva.id %></td>
+              <td class="border border-borde px-3 py-2"><%= reserva.estudiante %></td>
+              <td class="border border-borde px-3 py-2"><%= reserva.sala %></td>
+              <td class="border border-borde px-3 py-2"><%= reserva.fecha %></td>
+              <td class="border border-borde px-3 py-2"><%= reserva.turno %></td>
+              <td class="border border-borde px-3 py-2"><%= reserva.personas %></td>
+              <td class="border border-borde px-3 py-2">
+                <a
+                  href="/reservas/<%= reserva.id %>"
+                  class="text-acento focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+                  >Ver detalle</a
+                >
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <div class="mt-5 flex flex-wrap gap-2">
+    <a
+      href="/reservas/nueva"
+      class="rounded-md border border-acento bg-acento px-4 py-2 text-white no-underline hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >Nueva reserva</a
+    >
+    <a
+      href="/"
+      class="rounded-md border border-acento px-4 py-2 text-acento no-underline hover:bg-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >Volver al inicio</a
+    >
+  </div>
+</section>

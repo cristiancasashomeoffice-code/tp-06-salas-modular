@@ -1,0 +1,41 @@
+<section class="rounded-lg border border-borde bg-superficie p-5">
+  <h2 class="mt-0 text-xl font-semibold">
+    <%= seccion %> · Detalle de la reserva #<%= reserva.id %>
+  </h2>
+
+  <dl class="mb-4 grid gap-1 sm:grid-cols-[12rem_1fr]">
+    <dt class="font-bold">Identificador</dt>
+    <dd class="m-0"><%= reserva.id %></dd>
+
+    <dt class="font-bold">Estudiante</dt>
+    <dd class="m-0"><%= reserva.estudiante %></dd>
+
+    <dt class="font-bold">Email</dt>
+    <dd class="m-0"><%= reserva.email %></dd>
+
+    <dt class="font-bold">Sala</dt>
+    <dd class="m-0"><%= reserva.sala %></dd>
+
+    <dt class="font-bold">Fecha</dt>
+    <dd class="m-0"><%= reserva.fecha %></dd>
+
+    <dt class="font-bold">Turno</dt>
+    <dd class="m-0"><%= reserva.turno %></dd>
+
+    <dt class="font-bold">Personas</dt>
+    <dd class="m-0"><%= reserva.personas %></dd>
+  </dl>
+
+  <div class="flex flex-wrap gap-2">
+    <a
+      href="/reservas"
+      class="rounded-md border border-acento bg-acento px-4 py-2 text-white no-underline hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >Volver al listado</a
+    >
+    <a
+      href="/reservas/nueva"
+      class="rounded-md border border-acento px-4 py-2 text-acento no-underline hover:bg-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >Hacer otra reserva</a
+    >
+  </div>
+</section>

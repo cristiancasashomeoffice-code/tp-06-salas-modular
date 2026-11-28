@@ -1,0 +1,29 @@
+{
+  "name": "tp-06-salas-modular",
+  "version": "1.0.0",
+  "description": "Trabajo práctico 06 - Refactorización modular de reservas de salas de estudio",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:local": "node --env-file=.env src/index.js",
+    "build:css": "tailwindcss -i ./src/styles/entrada.css -o ./public/css/estilos.css --minify",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "lint": "eslint src",
+    "check": "npm run format:check && npm run lint"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-ejs-layouts": "^2.5.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@tailwindcss/cli": "^4.1.17",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.17"
+  }
+}
